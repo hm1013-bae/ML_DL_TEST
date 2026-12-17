@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="직접 문장을 가르치고, 나만의 분류 규칙을 실험하고, 대화 기계를 만들어 AI의 사고를 탐구해 보세요.">
+<meta name="lab:title" content="4. 인공지능은 정말 생각하는 걸까?">
+<meta name="lab:category" content="인공지능">
+<meta name="lab:tags" content="인공지능,AI,언어모델,추론,일반화,엘리자 효과,의식">
+<meta name="theme-color" content="#222137">
+<title>인공지능은 정말 생각하는 걸까? | Forever Star LAB</title>
+<style>
+:root{--paper:#f5f4ef;--white:#fff;--ink:#24243a;--muted:#686878;--edge:#e4e1e7;--accent:#6b508d;--soft:#f1eaf8;--dark:#242137;--green:#206849;--greenbg:#e6f5ed;--red:#9e3a50;--redbg:#fae9ed;--gold:#f2d5a1}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Malgun Gothic",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.46}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #a48acf;outline-offset:3px}[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.045em;line-height:1.25;word-break:keep-all}h1{font-size:clamp(30px,5vw,48px)}h2{font-size:clamp(23px,3vw,30px)}h3{font-size:17px}.wrap{max-width:1120px;margin:auto;padding:0 24px}.top{background:#1d1c2c;color:#fff}.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:15px;padding-bottom:15px;gap:12px}.brand{color:var(--gold);font-size:12px;letter-spacing:.14em;font-weight:800}.top a{font-size:13px;color:#ded9e8;text-decoration:none;white-space:nowrap}.hero{background:radial-gradient(ellipse at 90% 15%,#624e75 0%,transparent 64%),#29253c;color:white}.hero .wrap{padding-top:35px;padding-bottom:36px}.hero p{margin-top:12px;color:#e6dfec;max-width:620px;word-break:keep-all}.hero .eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.12em;margin-bottom:8px}.main{padding-top:20px;padding-bottom:32px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.tab{background:white;border:1px solid var(--edge);border-radius:12px;text-align:left;display:flex;gap:10px;align-items:center;padding:13px;color:var(--ink);font-weight:750;min-width:0;line-height:1.35}.tab span:first-child{font-size:12px;min-width:29px;height:29px;display:grid;place-items:center;border-radius:8px;background:#eee7f4;color:var(--accent)}.tab[aria-selected=true]{background:#e9e0f3;border-color:#927ab0}.tab small{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:3px}.panel{background:white;border:1px solid var(--edge);border-radius:20px;padding:clamp(17px,3vw,30px);box-shadow:0 8px 24px #3e31500a}.intro{margin-top:8px;color:var(--muted);word-break:keep-all}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:20px}.box{min-width:0;border:1px solid var(--edge);border-radius:14px;padding:17px}.box.tint{background:#faf8fc}.box h3{margin-bottom:9px}.sub{font-size:13px;color:var(--muted);line-height:1.55}.label{display:block;font-size:13px;font-weight:750;margin-bottom:6px;color:#4c465d}.field{width:100%;min-width:0;background:white;border:1px solid #d8d2df;border-radius:9px;padding:10px 12px;color:var(--ink);min-height:44px}textarea.field{resize:vertical;line-height:1.6}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row .field{flex:1 1 130px}.controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:12px}.btn{border:1px solid #d9d2e1;border-radius:9px;padding:9px 13px;min-height:42px;background:#fff;color:#523c70;font-weight:750;font-size:14px}.btn:hover{border-color:#a28abf}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.primary:hover{background:#52376f}.btn.light{background:#eee7f4}.btn.good{background:var(--greenbg);color:var(--green);border-color:#b8dfcb}.btn.bad{background:var(--redbg);color:var(--red);border-color:#efc8d1}.btn.full{width:100%}.btn.tiny{font-size:12px;padding:3px 8px;min-height:29px}.tip{font-size:13px;background:#f3edf8;color:#594771;padding:11px 13px;border-radius:9px;margin-top:13px;word-break:keep-all}.status{font-size:13px;color:var(--muted);min-height:20px;margin-top:8px;overflow-wrap:anywhere}.status.error{color:var(--red)}.answer{background:#28253d;color:#fff;padding:17px;border-radius:12px;margin:12px 0;min-height:80px;word-break:break-word}.answer .sub{color:#c9c0d8;margin-bottom:5px}.answer-output{font-size:20px;font-weight:750;line-height:1.5;overflow-wrap:anywhere}.prob{display:flex;flex-direction:column;gap:10px;margin:13px 0}.barline{display:grid;grid-template-columns:minmax(64px,1fr) minmax(50px,2fr) 46px;align-items:center;gap:8px;font-size:13px}.barline .word{overflow-wrap:anywhere}.track{height:10px;border-radius:10px;background:#e8e1ee;overflow:hidden}.fill{height:100%;background:#8064a5;border-radius:10px;transition:width .23s}.nums{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}.compare{background:#f3f0f7;padding:10px 12px;border-radius:9px;margin:12px 0;font-size:13px;line-height:1.6;overflow-wrap:anywhere}.spaced{margin-top:16px}.chips{display:flex;gap:7px;flex-wrap:wrap;min-height:37px;margin:12px 0}.chip{display:inline-flex;gap:6px;align-items:center;font-weight:750;font-size:14px;border-radius:9px;padding:6px 9px}.chip.yes{color:var(--green);background:var(--greenbg)}.chip.no{color:var(--red);background:var(--redbg)}.chip button{border:0;background:none;color:inherit;font-size:17px;line-height:1;padding:1px 2px}.rulelist{display:flex;flex-direction:column;gap:6px;margin-top:8px}.rule{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 11px;background:white;border:1px solid var(--edge);border-radius:8px;font-size:13px;overflow-wrap:anywhere}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}.result{background:#f2eff5;padding:11px;border-radius:10px;min-width:0;overflow-wrap:anywhere}.result strong{display:block;font-size:18px;line-height:1.4;margin:4px 0;color:var(--ink)}.result .green{color:var(--green)}.result .red{color:var(--red)}.result .violet{color:var(--accent)}.chat{height:280px;overflow:auto;padding:14px;background:#f6f3f8;border-radius:11px;display:flex;flex-direction:column;gap:10px}.bubble{border-radius:12px;padding:10px 12px;max-width:90%;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.5;font-size:14px}.bubble.bot{background:white;border:1px solid #ddd5e4;align-self:flex-start}.bubble.me{background:#6b508d;color:white;align-self:flex-end}.source{font-size:12px;color:var(--muted);margin-top:-4px;overflow-wrap:anywhere;align-self:flex-start;max-width:90%}.source code{white-space:normal}.ruleedit{padding:10px;border:1px solid var(--edge);border-radius:10px;margin-top:8px;min-width:0;background:#fff}.ruleedit .key{font-weight:750;color:#624680;overflow-wrap:anywhere}.ruleedit .response{font-size:13px;overflow-wrap:anywhere;margin:5px 0}.ruleedit .row{justify-content:space-between}.conclusion{border-left:4px solid #a68bc6;background:#f6f2fa;border-radius:0 10px 10px 0;padding:13px 15px;margin-top:20px}.conclusion strong{display:block;margin-bottom:4px}.conclusion p{font-size:14px}.footnote{font-size:12px;color:var(--muted);margin-top:12px;word-break:keep-all}.notebook{margin-top:16px;background:#fff;border:1px solid var(--edge);border-radius:16px;padding:18px}.notebook summary{cursor:pointer;font-weight:750}.notebook p{margin:10px 0;font-size:13px;color:var(--muted)}.footer{font-size:12px;text-align:center;padding:18px;color:#706d7c}hr{border:0;border-top:1px solid var(--edge);margin:15px 0}
+@media(max-width:720px){.wrap{padding-left:14px;padding-right:14px}.grid{grid-template-columns:1fr}.tabs{gap:5px}.tab{padding:9px 6px;justify-content:center;font-size:12px;gap:5px}.tab span:first-child{min-width:20px;height:23px}.tab small{display:none}.panel{border-radius:15px}.box{padding:14px}.hero .wrap{padding-top:26px;padding-bottom:27px}.barline{grid-template-columns:minmax(55px,1fr) minmax(45px,2fr) 40px}.chat{height:250px}.brand{font-size:11px}.top a{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="brand">✦ FOREVER STAR LAB</span><a href="index.html">← 실험실 메인</a></div></header>
+<section class="hero"><div class="wrap"><div class="eyebrow">AI 탐구 실험실</div><h1>4. 인공지능은<br>정말 생각하는 걸까?</h1><p>이번에는 당신이 AI의 선생님입니다. 문장을 가르치고, 규칙을 숨기고, 대화하는 기계를 만들어 보세요. 결과가 어떻게 변하는지 직접 확인해요.</p></div></section>
+<main class="wrap main">
+<div class="tabs" role="tablist" aria-label="실험 선택">
+<button class="tab" role="tab" id="tab0" aria-controls="panel0" aria-selected="true"><span>1</span><span>문장 가르치기<small>언어 생성</small></span></button>
+<button class="tab" role="tab" id="tab1" aria-controls="panel1" aria-selected="false"><span>2</span><span>비밀 규칙 만들기<small>암기와 추론</small></span></button>
+<button class="tab" role="tab" id="tab2" aria-controls="panel2" aria-selected="false"><span>3</span><span>AI와 대화하기<small>이해와 의식</small></span></button>
+</div>
+
+<section class="panel" id="panel0" role="tabpanel" aria-labelledby="tab0">
+<h2>내가 가르친 AI는 어떤 말을 할까?</h2><p class="intro">직접 만든 문장으로 작은 언어 모델을 학습시키고, 자유롭게 문장을 시작해 보세요.</p>
+<div class="grid"><div class="box">
+<h3>학습 데이터</h3><p class="sub">아래 문장들을 마음대로 수정하거나 추가하세요. 한 줄에 한 문장씩 입력하면 됩니다.</p>
+<div class="controls"><button class="btn tiny" id="weather">날씨 예시</button><button class="btn tiny" id="food">음식 예시</button><button class="btn tiny" id="emptyCorpus">빈 실험장</button></div>
+<label class="label spaced" for="corpus">학습 문장</label>
+<textarea class="field" id="corpus" rows="7" maxlength="10000"></textarea>
+<div class="controls"><button class="btn primary" id="train">이 데이터로 학습하기</button><span class="sub" id="count"></span></div>
+<div class="status" id="trainStatus" aria-live="polite"></div>
+<div class="tip">추천 실험: “비가 오면 우산을 챙겨요”를 여러 줄 추가해 보세요. AI가 고르는 단어의 확률이 어떻게 달라질까요?</div>
+</div>
+<div class="box tint">
+<h3>문장 생성 실험</h3>
+<label class="label" for="prompt">문장의 시작을 직접 입력해 보세요</label><div class="row"><input class="field" id="prompt" maxlength="200" value="비가 오면" placeholder="예: 나는 오늘"><button class="btn" id="start">예측하기</button></div>
+<div class="answer"><div class="sub">생성 중인 문장</div><div id="generated" class="answer-output"></div></div>
+<label class="label" for="strategy">단어 선택 방식</label>
+<select class="field" id="strategy"><option value="max">확률이 가장 높은 단어</option><option value="sample">확률에 따라 무작위 선택</option></select>
+<div class="controls"><button class="btn primary" id="next">다음 단어 생성</button><button class="btn" id="complete">문장 완성</button><button class="btn" id="rewrite">처음부터</button></div>
+<hr><h3>다음 단어 후보</h3><div id="contextUsed" class="sub"></div><div class="prob" id="prob"></div>
+<div class="compare" id="comparison" aria-live="polite"></div><div class="status" id="languageStatus" aria-live="polite"></div>
+</div></div>
+<div class="conclusion"><strong>왜 결과가 달라질까?</strong><p>이 모델은 이전 단어들과 함께 등장했던 표현의 빈도를 이용합니다. 학습 데이터가 달라지면 예측도 달라져요. 현대 AI는 훨씬 복잡하지만, 학습과 다음 토큰 예측이라는 연결점을 체험할 수 있습니다.</p></div>
+<p class="footnote">교육용 단어 빈도 모델입니다. 실제 생성형 AI의 신경망이나 토큰화와는 다릅니다.</p>
+</section>
+
+<section class="panel" id="panel1" role="tabpanel" aria-labelledby="tab1" hidden>
+<h2>AI는 내 비밀 규칙을 알아낼 수 있을까?</h2><p class="intro">숫자 0~99 중 어떤 숫자를 통과시킬지 당신이 정하세요. 두 모델에 예시만 보여주고, 처음 보는 숫자를 검사해 봅시다.</p>
+<div class="grid">
+<div class="box"><h3>내 비밀 규칙으로 가르치기</h3><p class="sub">예를 들어 짝수만 통과, 10보다 작은 수만 통과 등. 규칙 자체는 입력하지 않고 숫자와 정답만 알려주세요.</p>
+<label class="label spaced" for="trainNum">숫자 입력</label><div class="row"><input class="field" type="number" id="trainNum" min="0" max="99" step="1" placeholder="0~99"><button class="btn good" id="addYes">통과 ✓</button><button class="btn bad" id="addNo">탈락 ✕</button></div>
+<div class="status" id="numStatus" aria-live="polite"></div>
+<h3 class="spaced">내가 가르친 예시 <span id="nCount" class="sub"></span></h3><div class="chips" id="examples"></div>
+<div class="controls"><button class="btn" id="resetExamples">기본 예시</button><button class="btn" id="clearExamples">모두 지우기</button></div>
+<div class="tip">기본 예시에서 숫자 6을 검사해 보세요. 추론 모델의 후보들이 서로 다른 답을 내면, 직접 예시를 추가해 범위를 좁혀보세요.</div>
+</div>
+<div class="box tint"><h3>처음 보는 숫자 검사</h3>
+<label class="label" for="testNum">검사할 숫자</label><div class="row"><input class="field" type="number" id="testNum" min="0" max="99" step="1" value="6"><button class="btn primary" id="test">두 모델 비교</button></div>
+<div class="result-grid"><div class="result"><span class="sub">암기 모델</span><strong id="memoryResult">—</strong><div class="sub" id="memoryWhy">입력한 예시를 기억합니다.</div></div><div class="result"><span class="sub">규칙 추론 모델</span><strong id="ruleResult">—</strong><div class="sub" id="ruleWhy">예시와 일치하는 규칙을 찾습니다.</div></div></div>
+<h3>가능한 규칙 <span id="ruleCount" class="sub"></span></h3>
+<p class="sub" id="ruleIntro"></p><div class="rulelist" id="rules"></div>
+<div class="status" id="testStatus" aria-live="polite"></div>
+</div></div>
+<div class="conclusion"><strong>암기와 추론은 어떻게 다를까?</strong><p>암기는 본 숫자만 대답합니다. 규칙을 찾는 모델은 처음 보는 숫자도 예측하지만, 같은 예시를 설명하는 규칙이 여럿이면 틀릴 수 있어요. 좋은 예시를 더 주면 가능성이 좁아집니다.</p></div>
+<p class="footnote">교육용 후보 규칙 모델입니다. 짝수·홀수·3과 5의 배수·고정 비교 기준 등의 작은 규칙 집합에서 일치하는 것을 찾습니다. 모든 규칙을 발견할 수 있는 AI는 아닙니다.</p>
+</section>
+
+<section class="panel" id="panel2" role="tabpanel" aria-labelledby="tab2" hidden>
+<h2>이 기계는 내 마음을 이해한 걸까?</h2><p class="intro">간단한 대화 기계에 무엇이든 이야기해 보세요. 그리고 직접 답변을 설계하고, 왜 그런 말을 했는지 확인해 보세요.</p>
+<div class="grid">
+<div class="box tint"><h3>대화 실험</h3><p class="sub">기본 상태에는 간단한 공감 표현이 설정되어 있어요. 민감한 개인정보는 입력하지 마세요.</p>
+<div id="chat" class="chat spaced" role="log" aria-label="대화 기록" aria-live="polite"></div>
+<form id="chatForm" class="row spaced"><input class="field" id="chatInput" maxlength="300" placeholder="예: 오늘 너무 힘들어" aria-label="대화 입력"><button class="btn primary" type="submit">보내기</button></form>
+<div class="controls"><button class="btn" id="reveal" aria-pressed="false">답변의 원리 보기</button><button class="btn" id="clearChat">대화 초기화</button></div>
+<div class="tip">추천 실험: “나는 전혀 힘들지 않아”를 입력해 보세요. 기계는 부정의 의미까지 알아차릴까요?</div>
+</div>
+<div class="box"><h3>내가 만든 대화 규칙</h3><p class="sub">입력 문장에 특정 문구가 들어있으면, 지정한 답변을 그대로 말합니다. 위쪽 규칙이 우선 적용됩니다.</p>
+<div class="rulelist" id="chatRules"></div>
+<label for="key" class="label spaced">감지할 단어 또는 문구</label><input id="key" class="field" maxlength="60" placeholder="예: 피곤">
+<label for="reply" class="label spaced">그때 말할 답변</label><textarea id="reply" class="field" maxlength="300" rows="2" placeholder="예: 오늘은 좀 쉬는 게 어때요?"></textarea>
+<div class="controls"><button class="btn primary" id="addChatRule">대화 규칙 추가 / 수정</button><button class="btn" id="resetChatRules">기본 규칙 복원</button></div>
+<label class="label spaced" for="fallback">어떤 규칙도 맞지 않을 때의 답변</label><input id="fallback" class="field" maxlength="200" value="그 이야기를 조금 더 들려줄 수 있나요?">
+<div class="status" id="chatStatus" aria-live="polite"></div>
+</div></div>
+<div class="conclusion"><strong>공감하는 말과 실제 공감은 같은 걸까?</strong><p>직접 적어 넣은 문장도 대화에서는 이해하고 있는 것처럼 느껴질 수 있습니다. 자연스러운 반응만으로 기계가 실제로 감정을 경험하거나 의식이 있다는 것을 증명할 수는 없습니다.</p></div>
+<p class="footnote">이 대화 기계는 규칙 기반으로 동작하며 실제 언어 모델이나 감정·의식 검사 도구가 아닙니다.</p>
+</section>
+<details class="notebook"><summary>나의 실험 노트</summary><p>데이터를 바꾼 결과, 예상하지 못한 반응, AI가 이해한다고 느낀 순간을 기록해 보세요. 내용은 현재 페이지에서만 유지되고 새로고침하면 사라집니다.</p><textarea class="field" id="notes" rows="4" maxlength="5000" placeholder="실험에서 새로 발견한 점..." aria-label="나의 실험 노트"></textarea><div class="controls"><button class="btn" id="downloadNote">실험 노트 저장 (.txt)</button></div></details>
+</main><footer class="footer">FOREVER STAR LAB · 지식을 직접 경험하는 공간</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+function status(id,msg,error=false){const n=$(id);n.textContent=msg;n.classList.toggle('error',error)}
+function tab(n){for(let i=0;i<3;i++){ $('tab'+i).setAttribute('aria-selected',String(i===n));$('panel'+i).hidden=i!==n; $('tab'+i).tabIndex=i===n?0:-1}}
+for(let i=0;i<3;i++){const t=$('tab'+i);t.onclick=()=>tab(i);t.onkeydown=e=>{if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();const j=e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowRight'?1:2))%3;tab(j);$('tab'+j).focus()}}}
+tab(0);
+const EOS='⟪끝⟫';
+const presets={
+ weather:['비가 오면 우산을 챙겨요','비가 오면 우산을 써요','비가 오면 우산을 챙겨요','비가 오면 집에서 쉬어요','비가 오면 빗소리를 들어요','눈이 오면 장갑을 껴요','날씨가 좋으면 산책을 가요','날씨가 좋으면 공원에 가요'],
+ food:['배가 고프면 밥을 먹어요','배가 고프면 밥을 먹어요','배가 고프면 사과를 먹어요','배가 고프면 라면을 끓여요','사과는 달고 맛있어요','라면은 뜨겁고 맛있어요','나는 오늘 김밥을 먹어요']
+};
+const tokenize=s=>s.trim().split(/\s+/).filter(Boolean).map(w=>w===EOS?'끝':w);
+let model=[], words=[], ended=false, trainedPrompt='', promptDirty=false;
+function candidates(data,seq){
+ for(let k=Math.min(3,seq.length);k>=1;k--){
+ const match=seq.slice(-k);const counts=new Map();
+ for(const line of data){for(let i=k;i<=line.length;i++){if(match.every((v,j)=>line[i-k+j]===v)){const x=line[i]??EOS;counts.set(x,(counts.get(x)||0)+1)}}}
+ if(counts.size){const total=[...counts.values()].reduce((a,b)=>a+b,0);return {context:match.join(' '),rows:[...counts].map(([word,count])=>({word,count,p:count/total})).sort((a,b)=>b.count-a.count||a.word.localeCompare(b.word,'ko'))}}
+ }
+ return {context:'',rows:[]};
+}
+function currentPrompt(){return tokenize($('prompt').value)}
+function refreshLanguage(){
+ $('generated').textContent=words.length?words.join(' ')+(ended?'':' ▍'):'문장 시작을 입력하세요';
+ const result=candidates(model,words);const holder=$('prob');holder.replaceChildren();
+ $('contextUsed').textContent=ended?'문장 생성을 마쳤습니다.':result.context?'참고한 표현: “'+result.context+'”':'학습 데이터에서 이어지는 표현을 찾지 못했어요.';
+ if(!ended&&result.rows.length){for(const x of result.rows){const row=el('div','barline');const track=el('div','track');const fill=el('div','fill');fill.style.width=(x.p*100)+'%';track.append(fill);row.append(el('span','word',x.word===EOS?'문장 끝':x.word),track,el('span','nums',Math.round(x.p*100)+'%'));holder.append(row)}}
+ else holder.append(el('span','sub',ended?'“처음부터”를 눌러 다시 생성하세요.':'비슷한 시작의 문장을 학습 데이터에 추가해 보세요.'));
+ $('next').disabled=$('complete').disabled=ended||!result.rows.length||promptDirty;
+}
+function begin(){promptDirty=false;words=currentPrompt();ended=false;status('languageStatus',words.length?'다음 단어를 만들거나 문장을 완성해 보세요.':'문장 시작을 입력한 다음 예측하기를 누르세요.',!words.length);refreshLanguage()}
+function train(initial=false){
+ const p=currentPrompt();const before=candidates(model,p);const lines=$('corpus').value.split(/\r?\n/).map(tokenize).filter(a=>a.length).slice(0,200);
+ if(!lines.length){status('trainStatus','학습 문장을 한 줄 이상 입력해주세요.',true);return}
+ model=lines;const after=candidates(model,p);
+ trainedPrompt=p.join(' ');
+ $('count').textContent=lines.length+'개 문장 학습 완료';
+ status('trainStatus',initial?'기본 문장을 학습했어요. 자유롭게 바꿔 보세요.':'학습을 완료했어요. 바뀐 예측을 확인해 보세요.');
+ $('comparison').textContent=initial?'문장을 바꾸고 다시 학습하면 이곳에서 이전 예측과 비교할 수 있어요.':compareText(before,after,trainedPrompt);
+ begin();
+}
+function topText(q){return q.rows.length?q.rows.slice(0,3).map(x=>(x.word===EOS?'문장 끝':x.word)+' '+Math.round(x.p*100)+'%').join(' · '):'예측 불가'}
+function compareText(a,b,p){return '“'+(p||'입력 없음')+'” 예측 비교 / 학습 전: '+topText(a)+' → 학습 후: '+topText(b)}
+function usePreset(key){$('corpus').value=presets[key].join('\n');$('prompt').value=key==='weather'?'비가 오면':'배가 고프면';train()}
+$('weather').onclick=()=>usePreset('weather');$('food').onclick=()=>usePreset('food');
+$('emptyCorpus').onclick=()=>{$('corpus').value='';$('corpus').focus();status('trainStatus','문장을 자유롭게 입력한 뒤 학습하기를 누르세요. 기존 모델은 새 학습 전까지 유지됩니다.')};
+$('corpus').oninput=()=>status('trainStatus','수정된 문장은 학습하기를 누르면 적용됩니다.');
+$('train').onclick=()=>train();
+$('prompt').oninput=()=>{promptDirty=true;refreshLanguage();status('languageStatus','새 문장으로 예측하기를 눌러 주세요.')};
+$('start').onclick=$('rewrite').onclick=begin;
+$('prompt').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();begin()}};
+function step(){
+ if(ended||promptDirty)return false;const r=candidates(model,words);if(!r.rows.length)return false;let choice=r.rows[0].word;
+ if($('strategy').value==='sample'){let v=Math.random();for(const x of r.rows){v-=x.p;if(v<=0){choice=x.word;break}}}
+ if(choice===EOS){ended=true;return false}words.push(choice);return true;
+}
+$('next').onclick=()=>{const changed=step();refreshLanguage();status('languageStatus',ended?'문장 끝을 선택했어요.':changed?'새 단어의 후보가 다시 계산됐어요.':'더 이상 이어지는 표현을 찾지 못했어요.')};
+$('complete').onclick=()=>{let i=0;while(i<12&&step())i++;refreshLanguage();status('languageStatus',ended?'문장을 완성했어요.':i===12?'12개 단어까지 생성했어요. 필요하면 계속 생성할 수 있어요.':'학습 데이터에 이어질 표현이 없어요.')};
+$('corpus').value=presets.weather.join('\n');train(true);
+
+// 실험 2: 동일 데이터에 대해 기억과 유한한 가설 탐색을 실제 계산.
+const defaults=[[2,true],[4,true],[7,false]];
+let examples=new Map(defaults),lastTest=null;
+const hypotheses=[
+ ['짝수면 통과',n=>n%2===0],['홀수면 통과',n=>n%2===1],['3의 배수면 통과',n=>n%3===0],['5의 배수면 통과',n=>n%5===0],
+ ...[5,10,20,30,50,75].flatMap(t=>[[t+' 미만이면 통과',n=>n<t],[t+' 이상이면 통과',n=>n>=t]]),
+ ['모두 통과',()=>true],['모두 탈락',()=>false]
+];
+function validNumber(id){const v=$(id).value;const n=Number(v);return v.trim()!==''&&Number.isInteger(n)&&n>=0&&n<=99?n:null}
+function matching(){return hypotheses.filter(([,fn])=>[...examples].every(([n,y])=>fn(n)===y))}
+function redrawExamples(){
+ const box=$('examples');box.replaceChildren();$('nCount').textContent=examples.size+'개';
+ for(const [n,y] of [...examples].sort((a,b)=>a[0]-b[0])){const c=el('span','chip '+(y?'yes':'no'),n+' '+(y?'✓':'✕'));const b=el('button','', '×');b.setAttribute('aria-label',n+' 제거');b.onclick=()=>{examples.delete(n);refreshNumbers()};c.append(b);box.append(c)}
+ if(!examples.size)box.append(el('span','sub','아직 학습 예시가 없어요.'));
+}
+function renderRules(n=null){
+ const rules=matching();$('ruleCount').textContent=examples.size?rules.length+'개':'—';
+ $('ruleIntro').textContent=examples.size?(rules.length?'아래는 모든 학습 예시와 일치하는 후보입니다.':'현재 제공된 예시와 정확히 일치하는 후보가 없어요.'):'예시를 추가하면 후보를 좁혀 볼 수 있어요.';
+ const holder=$('rules');holder.replaceChildren();if(!examples.size)return;
+ for(const [name,fn] of rules){const r=el('div','rule');r.append(el('span','',name));if(n!==null)r.append(el('span','chip '+(fn(n)?'yes':'no'),fn(n)?'통과':'탈락'));holder.append(r)}
+}
+function result(id,label,cls){const n=$(id);n.textContent=label;n.className=cls||''}
+function evaluate(n){
+ const rules=matching();lastTest=n;
+ if(examples.has(n)){const y=examples.get(n);result('memoryResult',y?'통과':'탈락',y?'green':'red');$('memoryWhy').textContent='학습 데이터에 있던 숫자입니다.'}
+ else{result('memoryResult','모르겠음','violet');$('memoryWhy').textContent='기억한 적 없는 숫자입니다.'}
+ if(!examples.size){result('ruleResult','학습 필요','violet');$('ruleWhy').textContent='예시가 한 개 이상 필요합니다.'}
+ else if(!rules.length){result('ruleResult','규칙 없음','violet');$('ruleWhy').textContent='이 모델이 가진 후보로는 설명할 수 없어요.'}
+ else{const yes=rules.filter(([,f])=>f(n)).length;if(yes===0||yes===rules.length){result('ruleResult',yes?'통과':'탈락',yes?'green':'red');$('ruleWhy').textContent=rules.length+'개 후보가 모두 같은 답을 냈어요.'}else{result('ruleResult','판단 보류','violet');$('ruleWhy').textContent='통과 '+yes+'개 / 탈락 '+(rules.length-yes)+'개 규칙이 가능해요.'}}
+ renderRules(n);status('testStatus',n+'에 대한 결과입니다. '+(!examples.has(n)?'아직 가르치지 않은 숫자예요.':'이미 학습한 숫자예요.'));
+}
+function refreshNumbers(){redrawExamples();if(lastTest!==null)evaluate(lastTest);else renderRules()}
+function addExample(y){const n=validNumber('trainNum');if(n===null){status('numStatus','0~99 사이의 정수를 입력해 주세요.',true);return}const old=examples.has(n);examples.set(n,y);$('trainNum').value='';$('trainNum').focus();status('numStatus',n+' '+(y?'통과':'탈락')+(old?'로 수정했어요.':' 예시를 추가했어요.'));refreshNumbers()}
+$('addYes').onclick=()=>addExample(true);$('addNo').onclick=()=>addExample(false);
+$('resetExamples').onclick=()=>{examples=new Map(defaults);status('numStatus','기본 예시로 복원했어요.');refreshNumbers()};
+$('clearExamples').onclick=()=>{examples.clear();status('numStatus','원하는 규칙으로 새롭게 시작해 보세요.');refreshNumbers()};
+$('test').onclick=()=>{const n=validNumber('testNum');if(n===null){status('testStatus','0~99 사이의 정수를 입력해 주세요.',true);return}evaluate(n)};
+$('testNum').onkeydown=e=>{if(e.key==='Enter')$('test').click()};
+$('testNum').oninput=()=>{if(lastTest!==null&&validNumber('testNum')!==lastTest){lastTest=null;result('memoryResult','—');result('ruleResult','—');$('memoryWhy').textContent='검사를 눌러 확인하세요.';$('ruleWhy').textContent='검사를 눌러 확인하세요.';status('testStatus','새 숫자에 대해 비교해 보세요.');renderRules()}};
+refreshNumbers();
+
+// 실험 3: 사용자가 작성한 문자열 규칙으로 실제 대화 응답을 생성.
+const defaultChat=[['힘들','많이 지쳤겠어요. 무슨 일이 있었나요?'],['기뻐','좋은 일이 있었나 봐요! 어떤 일이었나요?'],['외로','혼자라고 느껴질 때가 있죠. 조금 더 이야기해 볼까요?'],['안녕','안녕하세요. 오늘은 어떤 하루였나요?']];
+const fallbackDefault='그 이야기를 조금 더 들려줄 수 있나요?';
+let chatRules=defaultChat.map(r=>[...r]),showSource=false,chatLog=[];
+function drawChatRules(){
+ const box=$('chatRules');box.replaceChildren();
+ for(let i=0;i<chatRules.length;i++){const [k,v]=chatRules[i];const b=el('div','ruleedit');const row=el('div','row');row.append(el('span','key','“'+k+'”'));const act=el('div','row');const edit=el('button','btn tiny','편집');edit.onclick=()=>{$('key').value=k;$('reply').value=v;$('key').focus();status('chatStatus','같은 문구로 저장하면 기존 답변이 수정돼요.')};const del=el('button','btn tiny','삭제');del.onclick=()=>{chatRules.splice(i,1);drawChatRules();status('chatStatus','규칙을 삭제했어요.')};act.append(edit,del);row.append(act);b.append(row,el('p','response',v));box.append(b)}
+ if(!chatRules.length)box.append(el('p','sub','등록된 규칙이 없어요. 직접 첫 규칙을 만들 수 있습니다.'));
+}
+function drawChat(){
+ const box=$('chat');box.replaceChildren();for(const item of chatLog){box.append(el('div','bubble '+(item.type==='me'?'me':'bot'),item.text));if(item.type==='bot'&&showSource&&item.source)box.append(el('div','source',item.source))}box.scrollTop=box.scrollHeight;
+}
+function clearChat(){chatLog=[{type:'bot',text:'안녕하세요! 저와 대화해 보세요.',source:'시작할 때 표시되는 고정 인사입니다.'}];drawChat()}
+$('chatForm').onsubmit=e=>{e.preventDefault();const input=$('chatInput').value.trim();if(!input){$('chatInput').focus();return}const normalized=input.toLocaleLowerCase('ko');const found=chatRules.find(([k])=>normalized.includes(k.toLocaleLowerCase('ko')));const answer=found?found[1]:($('fallback').value.trim()||fallbackDefault);chatLog.push({type:'me',text:input},{type:'bot',text:answer,source:found?'입력에서 “'+found[0]+'”를 찾아 등록된 답변을 그대로 출력했어요.':'일치한 규칙이 없어 기본 답변을 출력했어요.'});if(chatLog.length>101)chatLog=chatLog.slice(-100);$('chatInput').value='';drawChat()};
+$('reveal').onclick=()=>{showSource=!showSource;$('reveal').setAttribute('aria-pressed',String(showSource));$('reveal').textContent=showSource?'답변 원리 숨기기':'답변의 원리 보기';drawChat()};
+$('clearChat').onclick=clearChat;
+$('addChatRule').onclick=()=>{const k=$('key').value.trim(), v=$('reply').value.trim();if(!k||!v){status('chatStatus','문구와 답변을 모두 입력해 주세요.',true);return}const i=chatRules.findIndex(([s])=>s.toLocaleLowerCase('ko')===k.toLocaleLowerCase('ko'));if(i<0){if(chatRules.length>=25){status('chatStatus','최대 25개 규칙까지 추가할 수 있어요.',true);return}chatRules.unshift([k,v])}else chatRules[i]=[k,v];$('key').value='';$('reply').value='';drawChatRules();status('chatStatus','규칙을 저장했어요. 대화 창에서 입력해 보세요.')};
+$('resetChatRules').onclick=()=>{chatRules=defaultChat.map(r=>[...r]);$('fallback').value=fallbackDefault;drawChatRules();status('chatStatus','기본 대화 규칙으로 복원했어요.')};
+drawChatRules();clearChat();
+$('downloadNote').onclick=()=>{const blob=new Blob(['FOREVER STAR LAB – 나의 실험 노트\n\n'+$('notes').value],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='ai_thinking_lab_notes.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+</script>
+</body>
+</html>
